@@ -1,0 +1,88 @@
+--- check_points.py ---
+six 64 strict witnesses by size [1, 6, 15, 20, 15, 6, 1]
+Missing masks []
+seven 117 strict witnesses by size [1, 7, 21, 30, 31, 19, 7, 1]
+Missing masks [28, 41, 43, 45, 61, 67, 84, 88, 92, 99, 124]
+A 121 strict witnesses by size [1, 7, 21, 31, 32, 21, 7, 1]
+Missing masks [52, 56, 70, 78, 84, 85, 99]
+B 121 strict witnesses by size [1, 7, 21, 32, 32, 20, 7, 1]
+Missing masks [47, 58, 70, 73, 89, 100, 105]
+All witness tests passed.
+--- cuts.py ---
+-61/2 2532151344
+-139/5 2531524134
+-25 2351451324
+-24 235415317247
+-23 66235417531247
+-22 62356741351247
+-43/2 62735461351247
+-19 67342516315472
+-18 64372516315472
+-15 43672513157462
+-10 34625713174625
+-7 34625173761245
+-5 36451273762415
+-9/2 36415273762415
+-7/2 31654273276415
+0 15623472637415
+4 12563472673451
+15/2 21653472673514
+10 26134572671534
+16 62147352165374
+35/2 62147352136457
+19 61472352413657
+20 61742352413567
+21 67413254231567
+27 74136425312567
+29 74431256312567
+59/2 74431325612567
+61/2 731352127656
+121 patterns witnessed on the chosen lines.
+Missing masks [52, 56, 70, 78, 84, 85, 99]
+--- five_crossings.py ---
+Left endpoint excluded through 56/50 included: 121
+56/50 included through right endpoint excluded: 121
+Left endpoint excluded through 113/100 included: 121
+113/100 included through right endpoint excluded: 121
+--- potential.py ---
+28800 states and 288000 moves verified.
+--- slabs.py ---
+six 223 slabs 64 patterns [1, 6, 15, 20, 15, 6, 1]
+Missing masks []
+seven 365 slabs 117 patterns [1, 7, 21, 30, 31, 19, 7, 1]
+Missing masks [28, 41, 43, 45, 61, 67, 84, 88, 92, 99, 124]
+A 365 slabs 121 patterns [1, 7, 21, 31, 32, 21, 7, 1]
+Missing masks [52, 56, 70, 78, 84, 85, 99]
+B 365 slabs 121 patterns [1, 7, 21, 32, 32, 20, 7, 1]
+Missing masks [47, 58, 70, 73, 89, 100, 105]
+--- sevenfold_steps.py ---
+Fixed square 100, fixed rectangle 121.
+159 variable planes, 34 candidate crossings.
+7332 cells. Counts and frequencies [(44, 310), (51, 540), (58, 782), (65, 1188), (72, 1303), (79, 1130), (86, 742), (93, 658), (100, 429), (107, 195), (114, 49), (121, 6)]
+At least 100 for ratios > 1 in (1.0000000000000, inf)
+At least 107 for ratios > 1 in (1.0055981139743, 1.4721444374037)
+At least 114 for ratios > 1 in (1.0553709432566, 1.2790480076899)
+At least 121 for ratios > 1 in (1.0917230887653, 1.1774701055085)
+All six endpoint polynomials and isolating intervals verified.
+Missing orbit 21 size 3 in (1.0917230887653, 1.1523824354812)
+Missing orbit 23 size 4 in (1.1133721589573, 1.1774701055085)
+Missing orbit 47 size 5 in (1.1133721589573, 1.1733226409922)
+Right side at 46 missing masks [47, 61, 87, 94, 107, 117, 122]
+Right side at 47 missing masks [23, 46, 57, 75, 92, 101, 114]
+Right side at 48 missing masks [21, 37, 41, 42, 74, 82, 84]
+All exact formulas and the three placements verified.
+--- local_117.py ---
+482 choices across 126 nontrivial masks
+328077 nodes examined
+At most 115 nontrivial patterns, hence at most 117 in total.
+--- full_arrangement.py ---
+Cutting walls 188
+Chambers 120582 [(44, 16905), (51, 21986), (58, 21166), (65, 22037), (72, 18164), (79, 9827), (86, 4583), (93, 2880), (100, 2114), (107, 742), (114, 160), (121, 18)]
+At least 100 [(0.0, inf)]
+At least 107 [(0.67928117282, 0.99443305044), (1.00559811397, 1.4721444374)]
+At least 114 [(0.78183148247, 0.94753414085), (1.05537094326, 1.27904800769)]
+At least 121 [(0.84927846178, 0.91598319234), (1.09172308877, 1.17747010551)]
+Missing size 3 [(0.86776747824, 0.91598319234), (1.09172308877, 1.15238243548)]
+Missing size 4 [(0.84927846178, 0.89817227057), (1.11337215896, 1.17747010551)]
+Missing size 5 [(0.85228049393, 0.89817227057), (1.11337215896, 1.17332264099)]
+All formulas verified in both axis orders.

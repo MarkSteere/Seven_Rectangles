@@ -1,0 +1,537 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.92in,bottom=0.92in,headheight=23pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{122D3F}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{muted}{HTML}{475F6D}
+\definecolor{light}{HTML}{BCD1D0}
+\definecolor{pale}{HTML}{EEF6F4}
+\definecolor{R1}{HTML}{006C64}
+\definecolor{R2}{HTML}{C3462D}
+\definecolor{R3}{HTML}{295BA1}
+\definecolor{R4}{HTML}{8B4380}
+\definecolor{R5}{HTML}{A7740B}
+\definecolor{R6}{HTML}{0085AD}
+\definecolor{R7}{HTML}{303D4F}
+\hypersetup{pdftitle={Seven rectangles realize at most 121 patterns},pdfauthor={Mark Steere (with AI assistance)},colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Seven rectangles}}
+\fancyhead[R]{\small\color{muted}\textsc{Mark Steere}}
+\fancyfoot[L]{\footnotesize\color{muted}Preprint v1.0\quad $\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height 0.55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{light}\leaders\hrule height 0.55pt\hfill}}
+\newcommand{\topic}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{4pt}}
+\newcommand{\parthead}[1]{\par\smallskip{\color{accent}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\figcap}[2]{\par\begingroup\small\color{muted}\lead{Figure #1.} #2\par\endgroup}
+\newcommand{\fin}{\unskip\nobreak\hfill\(\square\)}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\fontsize{22}{28}\selectfont\bfseries Seven rectangles realize at most 121 patterns\par}
+{\large Mark Steere \textit{(with AI assistance)}\par}
+\smallskip
+\textbf{Abstract.}
+Seven rectangles in the plane realize at most 121 of the 128 possible inside/outside patterns. We give an elementary proof and an example attaining equality with congruent rectangles. Consequently seven rectangles cannot form a Venn diagram, and the largest independent family of congruent squares has size six. We exhibit seven congruent squares with 117 patterns. For seven rotations of a single rectangle about a common point, we determine the maximum for every aspect ratio by exact computation.
+
+\parthead{1.\quad The result}
+For a point off every boundary, its \emph{pattern} is the set of shapes whose interiors contain it. We count each pattern once, however many separate regions realize it. A family is \emph{independent} if every subset occurs, including the empty and full sets. A Venn diagram also requires each of these regions to be connected~[1].
+
+\lead{Theorem 1.} \emph{The maximum number of patterns for seven rectangles is 121. Seven congruent rectangles of aspect ratio $9/8$ attain this maximum.}
+
+\medskip
+\begin{minipage}[c]{0.51\linewidth}\centering
+\begin{tikzpicture}[x=1pt,y=1pt,line join=miter]
+\path[draw=R1,fill=R1,fill opacity=.032,line width=.97pt] (9.833363,100.763318) -- (-89.030737,15.887938) -- (6.454065,-95.334175) -- (105.318166,-10.458795) -- cycle;
+\path[draw=R2,fill=R2,fill opacity=.032,line width=.97pt] (-43.363811,87.714254) -- (-99.681834,-29.785621) -- (32.505526,-93.143397) -- (88.823549,24.356478) -- cycle;
+\path[draw=R3,fill=R3,fill opacity=.032,line width=.97pt] (32.407377,89.839054) -- (-95.714810,18.618191) -- (-32.407377,-95.268197) -- (95.714810,-24.047334) -- cycle;
+\path[draw=R4,fill=R4,fill opacity=.032,line width=.97pt] (38.386590,94.463440) -- (-86.316082,56.685352) -- (-43.815733,-83.605155) -- (80.886940,-45.827066) -- cycle;
+\path[draw=R5,fill=R5,fill opacity=.032,line width=.97pt] (-5.223585,108.782367) -- (-96.636323,-5.810029) -- (5.223585,-87.065796) -- (96.636323,27.526600) -- cycle;
+\path[draw=R6,fill=R6,fill opacity=.032,line width=.97pt] (-41.810441,77.289760) -- (-65.115188,-67.432715) -- (63.527012,-88.148045) -- (86.831759,56.574430) -- cycle;
+\path[draw=R7,fill=R7,fill opacity=.032,line width=.97pt] (79.131615,78.536641) -- (-67.053632,67.693229) -- (-57.415044,-62.249212) -- (88.770203,-51.405801) -- cycle;
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering\small
+\begin{tabular}{crrr}
+\toprule
+Size & Possible & Present & Absent\\\midrule
+0 & 1 & 1 & 0\\
+1 & 7 & 7 & 0\\
+2 & 21 & 21 & 0\\
+3 & 35 & 31 & 4\\
+4 & 35 & 32 & 3\\
+5 & 21 & 21 & 0\\
+6 & 7 & 7 & 0\\
+7 & 1 & 1 & 0\\\midrule
+Total & 128 & \textbf{121} & 7\\\bottomrule
+\end{tabular}
+\end{minipage}
+\figcap{1}{An extremal arrangement. Every missing pattern has size three or four. Section 4 gives the exact coordinates and a check using 28 vertical lines.}
+
+\parthead{Consequences}
+\lead{Corollary 1.} \emph{Seven rectangles cannot form a Venn diagram, simple or otherwise.} This answers Carroll's question [4, Section 9], since such a diagram needs 128 patterns.
+
+\lead{Corollary 2.} \emph{The largest independent family of congruent squares has size $c(S)=6$. The same maximum holds for arbitrary squares and for arbitrary rectangles.}
+
+Seamons [2] obtained $6\le c(S)\le7$. Section 5 gives another example at six. Theorem 1 excludes seven, and every subfamily of an independent family is independent. Equivalently, the dual VC dimension is six for each class. For closed shapes a small enlargement makes any finite set of membership witnesses strict.
+
+Wicoff [7] reports the exact maximum of 117 for seven congruent squares. Section 10 discusses the overlap and the scope of our results.
+
+\newpage
+\topic{2.\quad A rotating ray}
+If the seven open interiors have empty intersection, the planar Helly theorem gives a subfamily of at most three with empty intersection. The full family then misses at least $2^{7-3}=16$ patterns. Hence assume a common interior exists.
+
+Choose a witness for each pattern present. All memberships are strict, so sufficiently small independent rotations and translations preserve every witness. Choose distinct orientations modulo a quarter-turn, then translate the rectangles to avoid corners on other boundaries and triple boundary crossings. For fixed orientations the forbidden translations lie in finitely many proper affine subspaces. Now choose a common interior point $O$ off the lines through pairs of distinct events (corners or crossings).
+
+\parthead{The exit list}
+Seamons [2, Section 3] uses this radial order. Rotate a ray from $O$ counterclockwise. Each rectangle has a unique exit point on the ray. Away from events, list the rectangles in decreasing order of exit distance. Walking in from infinity shows that the patterns are precisely the sets of the first $k$ entries, $0\le k\le7$. Every pattern occurs away from event directions because it has an open set of witnesses.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth]
+\begin{scope}\clip (0,-36) rectangle (425,41);
+\draw[R1,line width=.9pt] (-53.6057,-401.9807) -- (360.6623,-82.4181) -- (1.1544,383.6334) -- (-413.1136,64.0708) -- cycle;
+\draw[R2,line width=.9pt] (162.4500,-360.8350) -- (412.9700,98.4883) -- (-103.7688,380.3233) -- (-354.2888,-79.0001) -- cycle;
+\draw[R3,line width=.9pt] (-141.8287,-353.4320) -- (386.8908,-94.7707) -- (156.9696,375.2022) -- (-371.7499,116.5408) -- cycle;
+\draw[R4,line width=.9pt] (-166.7763,-370.7187) -- (341.2034,-245.4397) -- (200.2646,326.0375) -- (-307.7152,200.7585) -- cycle;
+\draw[R5,line width=.9pt] (5.0855,-437.3002) -- (395.7195,2.9895) -- (4.3508,350.2197) -- (-386.2832,-90.0700) -- cycle;
+\draw[R6,line width=.9pt] (158.4119,-318.7078) -- (282.2739,256.7122) -- (-229.2105,366.8117) -- (-353.0725,-208.6082) -- cycle;
+\draw[R7,line width=.9pt] (-326.8113,-298.2919) -- (261.6503,-285.5318) -- (250.3081,237.5452) -- (-338.1536,224.7852) -- cycle;
+\end{scope}
+\draw[->,ink,line width=.85pt] (7,0) -- (427,0); \fill[ink] (7,0) circle(2pt) node[below=4pt] {$O$};
+\draw[->,accent,line width=.8pt] (37,0) arc (0:55:30pt); \node[anchor=west,accent,font=\small] at (43,20) {counterclockwise};
+\filldraw[draw=white,fill=R6,line width=.75pt] (227.0153,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R6] at (227.0153,-12) {6};
+\filldraw[draw=white,fill=R7,line width=.75pt] (255.4589,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R7] at (255.4589,12) {7};
+\filldraw[draw=white,fill=R4,line width=.75pt] (280.6726,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R4] at (280.6726,-12) {4};
+\filldraw[draw=white,fill=R1,line width=.75pt] (297.0857,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R1] at (297.0857,12) {1};
+\filldraw[draw=white,fill=R3,line width=.75pt] (340.5269,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R3] at (340.5269,-12) {3};
+\filldraw[draw=white,fill=R2,line width=.75pt] (359.2534,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R2] at (359.2534,12) {2};
+\filldraw[draw=white,fill=R5,line width=.75pt] (393.0671,0) circle (2.8pt);
+\node[fill=white,inner sep=1.1pt,font=\small\bfseries,text=R5] at (393.0671,-12) {5};
+\end{tikzpicture}
+\end{center}
+\figcap{2}{A strip through Figure 1, rotated to make the ray horizontal. The ray starts at $(0,0)$ at an angle of $183^\circ$ from the positive horizontal axis. The numbers are the row IDs in Section 4. From farthest to nearest the list is $5,2,3,1,4,7,6$.}
+
+\parthead{Normal indices}
+Number the outward unit normals of the 28 sides by increasing angle, continuing over successive revolutions. Each half-open quarter-turn contains one normal of each rectangle, so a quarter-turn advances the index by seven. The residue modulo seven identifies the rectangle. These cyclic labels $0,\ldots,6$ order the rectangles by orientation modulo a quarter-turn. They are distinct from the row IDs.
+
+Use the index of the side containing each exit. For ray angle $\theta$, take the normal angle $\alpha$ strictly within $\pi/2$ of $\theta$, allowing both angles to run beyond $2\pi$.
+
+\lead{Sweep lemma.} \emph{A corner adds seven to one index. A crossing swaps two adjacent indices, the larger of which was first. After one full turn the original list returns with 28 added to each entry.}
+
+\textit{Proof.} At a corner the ray moves to the next side counterclockwise, with no change in exit order. On a side with supporting line at distance $h$ from $O$, the exit distance $\rho$ satisfies
+\[
+  \rho=\frac{h}{\cos(\theta-\alpha)},\qquad
+  \frac{\rho'}{\rho}=\tan(\theta-\alpha).
+\]
+At a tie, the smaller normal angle gives the larger derivative. Its exit moves farther out and comes first after the crossing. No third exit ties, so the two entries are adjacent. The ray passes all four corners of each rectangle.\fin
+\newpage
+\topic{3.\quad A bound from five integers}
+A \emph{rank-$k$ exchange} swaps positions $k$ and $k+1$. Only the set of the first $k$ labels changes. Its value just before the exchange is the \emph{outgoing set}. Call every set of size 4, 5 or 6 a \emph{target}. Also count a triple as a target unless its three labels form a consecutive block in cyclic order. Thus $\{6,0,1\}$ is exempt. There are
+\[
+  \binom74+\binom75+\binom76+\left(\binom73-7\right)=91
+\]
+targets. Mark an exchange if its outgoing set is a target.
+
+\lead{Counting lemma.} \emph{Any sequence of the two moves in the sweep lemma, starting with seven distinct residues modulo seven and ending with the initial list plus 28 in each position, has at most 84 marked exchanges.}
+
+\textit{Proof.} Keep positions 3 through 7, in order, as $(x,p,q,r,s)$. Let $M$ be the sum of the three middle values after sorting these five integers. Let $I$ count their inversions, the pairs with the larger entry first in the original order. Set $J=1$ if $x$ is largest and the remaining four values are consecutive integers in any order, and $J=0$ otherwise. We show that
+\[
+           \Phi=M-I+J
+\]
+never decreases and gains at least one at every marked exchange.
+
+\lead{Internal exchanges.} At ranks 3 through 6, $M$ stays fixed and $I$ falls by one. At ranks 4 through 6, $J$ is unchanged. At rank 3, a loss of $J$ requires the last four entries to have been consecutive integers. Their residues form a cyclic block, so the complementary outgoing triple also forms a cyclic block. This exchange is unmarked.
+
+\lead{Single increases.} Rank 1 has no effect. At rank 2 the larger index moves from position 2 into position 3, increasing $x$. A corner affecting the five entries adds seven to one of them. Write $z\to y$ for an increase, and $L,H$ for the least and greatest unchanged values. Of the $m$ unchanged values strictly between $z$ and $y$, let $e$ precede the changed entry. Then
+\[
+  \Delta I=m-2e,\qquad \Delta M=\operatorname{length}([z,y]\cap[L,H]).
+\]
+Indeed, each of the $e$ earlier values loses an inversion, while each later one gains one. The middle sum is the sum of the middle two unchanged values plus the varying entry clipped to $[L,H]$.
+
+For $m>0$ the crossed integers span at least $m-1$ units. Unless both ends are clipped, at least one further unit is included. Hence $\Delta M\ge m$ except when $z<L<H<y$ and the four unchanged values are consecutive. Then $m=4$ and $\Delta M=3$. If $x$ rises in this case, it goes from least to greatest and $J$ increases by one. Otherwise $x$ is passed, so $e\ge1$ and $\Delta I\le2$. That leaves one unit to cover a possible loss of $J$.
+
+Outside the exception, only a loss of $J$ needs checking. A rise of $x$ preserves an existing bonus. Thus a member of the consecutive block rises by seven. If it passes $x$, then $e\ge1$. Otherwise the maximum stays fixed and the minimum rises by at most one. Hence $\Delta M\ge6$ while $m\le3$.
+
+\lead{Why the bonus is needed.} The change $(0,1,2,3,4)\to(7,1,2,3,4)$ increases $M$ by three and $I$ by four. Exactly one unit of $J$ is gained, keeping $\Phi$ constant.
+
+Over the full sequence, $I$ and $J$ return to their original values and $M$ increases by $3\cdot28=84$. Each marked exchange uses at least one unit of this increase.\fin
+
+\newpage
+\topic{4.\quad The sharp bound}
+\lead{Upper bound.} If the first $k$ labels form a fixed set for some $1\le k\le6$, every pattern is a subset or superset of it. There are at most $2^k+2^{7-k}-1\le65$ possibilities. Otherwise each occurrence of a size-$k$ pattern along the sweep ends at a rank-$k$ exchange. Between two such exchanges its open region is the strip between the $k$th and $(k+1)$st exit distances. The strip closes when these distances coincide.
+
+Thus each strip carrying a target ends at a marked exchange. There are at most 84, including repeats. The 37 other possibilities are the empty and full sets, seven singletons, 21 pairs and seven consecutive triples. Together these give the upper bound $84+37=121$.
+
+\parthead{A construction attaining 121}
+For an integer $D>0$, a row $(X,Y,T,A,B)$ specifies a rectangle centered at $(X,Y)$. The half-lengths in the directions $n$ and $n^\perp$ are $A$ and $B$, respectively, where
+\[
+   n=(u,v)/w,\quad n^\perp=(-v,u)/w,\qquad
+   (u,v,w)=(D^2-T^2,2DT,D^2+T^2).
+\]
+Use $D=27$ in the following table. Each rectangle has side lengths 48 and 54.
+
+\begin{center}
+\small
+\begin{tabular}{crrrrr}
+\toprule
+ID & $X$ & $Y$ & $T$ & $A$ & $B$\\\midrule
+\textcolor{R1}{\rule[.6ex]{8pt}{1.3pt}\,1} & 3 & 1 & 10 & 24 & 27 \\
+\textcolor{R2}{\rule[.6ex]{8pt}{1.3pt}\,2} & -2 & -1 & 17 & 24 & 27 \\
+\textcolor{R3}{\rule[.6ex]{8pt}{1.3pt}\,3} & 0 & -1 & 7 & 27 & 24 \\
+\textcolor{R4}{\rule[.6ex]{8pt}{1.3pt}\,4} & -1 & 2 & 4 & 24 & 27 \\
+\textcolor{R5}{\rule[.6ex]{8pt}{1.3pt}\,5} & 0 & 4 & 13 & 27 & 24 \\
+\textcolor{R6}{\rule[.6ex]{8pt}{1.3pt}\,6} & 4 & -2 & 23 & 27 & 24 \\
+\textcolor{R7}{\rule[.6ex]{8pt}{1.3pt}\,7} & 4 & 3 & 1 & 27 & 24 \\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{minipage}{.42\linewidth}\small
+\lead{How to check the count.}
+Along a vertical line at abscissa $\xi$, row $i$ cuts out the intersection of two open intervals on the vertical axis. Their midpoints and radii are
+\[
+\begin{array}{cc}
+Y-u(\xi-X)/v & wA/v\\
+Y+v(\xi-X)/u & wB/u .
+\end{array}
+\]
+Here $u$ and $v$ are positive in every row.
+\end{minipage}
+\end{center}
+
+For each $\xi$ below, discard empty intersections and sort the remaining endpoints from bottom to top. The digits give their row IDs in order. Begin with the empty set on each line, toggling the indicated ID at each endpoint. Combining all 28 lists gives 121 distinct sets. The seven absent sets, by row ID, are $356,456,237,2347,357,1357,1267$. This proves equality in Theorem 1.\fin
+
+\begin{center}
+\small\renewcommand{\arraystretch}{.94}\setlength{\tabcolsep}{11pt}
+\begin{tabular}{rl@{\hspace{30pt}}rl}
+\toprule
+$\xi$ & Endpoint order & $\xi$ & Endpoint order\\\midrule
+$-61/2$ & \texttt{2532151344} & $-7/2$ & \texttt{31654273276415} \\
+$-139/5$ & \texttt{2531524134} & $0$ & \texttt{15623472637415} \\
+$-25$ & \texttt{2351451324} & $4$ & \texttt{12563472673451} \\
+$-24$ & \texttt{235415317247} & $15/2$ & \texttt{21653472673514} \\
+$-23$ & \texttt{66235417531247} & $10$ & \texttt{26134572671534} \\
+$-22$ & \texttt{62356741351247} & $16$ & \texttt{62147352165374} \\
+$-43/2$ & \texttt{62735461351247} & $35/2$ & \texttt{62147352136457} \\
+$-19$ & \texttt{67342516315472} & $19$ & \texttt{61472352413657} \\
+$-18$ & \texttt{64372516315472} & $20$ & \texttt{61742352413567} \\
+$-15$ & \texttt{43672513157462} & $21$ & \texttt{67413254231567} \\
+$-10$ & \texttt{34625713174625} & $27$ & \texttt{74136425312567} \\
+$-7$ & \texttt{34625173761245} & $29$ & \texttt{74431256312567} \\
+$-5$ & \texttt{36451273762415} & $59/2$ & \texttt{74431325612567} \\
+$-9/2$ & \texttt{36415273762415} & $61/2$ & \texttt{731352127656} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\topic{5.\quad What happens for squares?}
+In the notation of Section 4, the six squares have $A=B=D=44$. The seven squares have $A=B=115$ and $D=109$.
+
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=1pt,y=1pt,line join=miter]
+\path[draw=R1,fill=R1,fill opacity=.032,line width=.97pt] (81.658824,41.298476) -- (-25.663011,81.658824) -- (-66.023359,-25.663011) -- (41.298476,-66.023359) -- cycle;
+\path[draw=R2,fill=R2,fill opacity=.032,line width=.97pt] (54.724129,75.571416) -- (-59.935951,75.571416) -- (-59.935951,-39.088664) -- (54.724129,-39.088664) -- cycle;
+\path[draw=R3,fill=R3,fill opacity=.032,line width=.97pt] (54.498463,51.871060) -- (-59.688792,41.468908) -- (-49.286641,-72.718347) -- (64.900614,-62.316195) -- cycle;
+\path[draw=R4,fill=R4,fill opacity=.032,line width=.97pt] (67.428775,33.884151) -- (-44.307794,59.611043) -- (-70.034686,-52.125527) -- (41.701883,-77.852419) -- cycle;
+\path[draw=R5,fill=R5,fill opacity=.032,line width=.97pt] (30.193777,60.564127) -- (-78.805503,24.981956) -- (-43.223332,-84.017325) -- (65.775948,-48.435154) -- cycle;
+\path[draw=R6,fill=R6,fill opacity=.032,line width=.97pt] (-0.592672,84.982675) -- (-82.376764,4.619150) -- (-2.013239,-77.164943) -- (79.770853,3.198583) -- cycle;
+\end{tikzpicture}
+\par\smallskip\lead{Six squares, 64 patterns}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[x=1pt,y=1pt,line join=miter]
+\path[draw=R1,fill=R1,fill opacity=.032,line width=.97pt] (-21.989756,59.487455) -- (-69.239440,-30.855197) -- (21.103212,-78.104881) -- (68.352896,12.237771) -- cycle;
+\path[draw=R2,fill=R2,fill opacity=.032,line width=.97pt] (-57.567487,53.447493) -- (-69.405287,-47.815501) -- (31.857707,-59.653301) -- (43.695507,41.609692) -- cycle;
+\path[draw=R3,fill=R3,fill opacity=.032,line width=.97pt] (-31.980082,53.046012) -- (-67.230718,-42.618612) -- (28.433906,-77.869247) -- (63.684541,17.795376) -- cycle;
+\path[draw=R4,fill=R4,fill opacity=.032,line width=.97pt] (-44.189045,51.180309) -- (-52.953397,-50.394853) -- (48.621765,-59.159206) -- (57.386118,42.415956) -- cycle;
+\path[draw=R5,fill=R5,fill opacity=.032,line width=.97pt] (-18.545355,62.083578) -- (-76.711556,-21.648259) -- (7.020281,-79.814460) -- (65.186482,3.917377) -- cycle;
+\path[draw=R6,fill=R6,fill opacity=.032,line width=.97pt] (4.382496,48.702672) -- (-77.515356,-12.018570) -- (-16.794114,-93.916422) -- (65.103738,-33.195180) -- cycle;
+\path[draw=R7,fill=R7,fill opacity=.032,line width=.97pt] (19.603322,57.176486) -- (-64.268839,-0.787193) -- (-6.305160,-84.659354) -- (77.567001,-26.695675) -- cycle;
+\end{tikzpicture}
+\par\smallskip\lead{Seven squares, 117 patterns}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{crrrrrr}
+\toprule
+& \multicolumn{3}{c}{$D=44$} & \multicolumn{3}{c}{$D=109$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ID & $X$ & $Y$ & $T$ & $X$ & $Y$ & $T$\\\midrule
+\textcolor{R1}{\rule[.6ex]{8pt}{1.3pt}\,1} & 6 & 6 & -8 & -1 & -21 & 66 \\
+\textcolor{R2}{\rule[.6ex]{8pt}{1.3pt}\,2} & -2 & 14 & 0 & -29 & -7 & 97 \\
+\textcolor{R3}{\rule[.6ex]{8pt}{1.3pt}\,3} & 2 & -8 & 2 & -4 & -28 & 76 \\
+\textcolor{R4}{\rule[.6ex]{8pt}{1.3pt}\,4} & -1 & -7 & -5 & 5 & -9 & 100 \\
+\textcolor{R5}{\rule[.6ex]{8pt}{1.3pt}\,5} & -5 & -9 & 7 & -13 & -20 & 57 \\
+\textcolor{R6}{\rule[.6ex]{8pt}{1.3pt}\,6} & -1 & 3 & 18 & -14 & -51 & 36 \\
+\textcolor{R7}{\rule[.6ex]{8pt}{1.3pt}\,7} & -- & -- & -- & 15 & -31 & 34 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cut the plane vertically at each intersection of nonparallel supporting lines. Vertical sides lie on cuts. Between cuts the vertical order of the remaining lines is constant, so one vertical line per slab suffices, including the two exterior slabs. Every strict pattern occurs off the cuts. The counts by size, starting at zero, are
+\[
+ (1,6,15,20,15,6,1),\qquad (1,7,21,30,31,19,7,1).
+\]
+
+\lead{Scope of the bound.} Our example gives 117. Theorem 1 gives 121 as an upper bound and Section 9 proves local optimality at 117. Wicoff [7] reports a global proof of 117 using additional constraints on squares. We have not verified that computation.
+
+\parthead{Where the right angles matter}
+The proof also covers seven convex quadrilaterals whose 28 distinct outward normals, in angular order, repeat the same permutation of the owners four times. Small perturbations preserve the order and each corner still adds seven. Without that condition, Carroll, Ruskey and Weston [3] give seven congruent convex quadrilaterals realizing all 128 patterns.
+
+\newpage
+\topic{6.\quad One rectangle turned seven ways}
+Take a rectangle, choose a point $O$ anywhere in the plane, and rotate the rectangle about $O$ through the seven angles $2\pi j/7$, $0\le j<7$. For aspect ratio $R\ge1$, let $M(R)$ be the largest number of distinct patterns obtainable by varying $O$.
+
+\lead{Theorem 2.} \emph{The maximum $M(R)$ starts at 100. Add seven for each of the three open intervals in the table containing $R$.} The endpoint expressions are exact. Write
+\[
+ g=2\cos(\pi/14),\qquad F(a,b,c\,;d)=g(a+bg^2+cg^4)/d.
+\]
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+At least & Lower endpoint & Upper endpoint & Approximate interval\\\midrule
+107 & $F(-20,13,-2\,;1)$ & $F(28,-35,8\,;14)$ & $(1.005598,1.472144)$\\
+114 & $F(-98,80,-14\,;7)$ & $F(0,-14,4\,;7)$ & $(1.055371,1.279048)$\\
+121 & $F(-147,245,-54\,;7)$ & $F(-7,2,0\,;1)$ & $(1.091723,1.177470)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize]
+\draw[light] (-1,0)--(405,0); \node[left,ink] at (-4,0) {100};
+\draw[light] (-1,28)--(405,28); \node[left,ink] at (-4,28) {107};
+\draw[light] (-1,56)--(405,56); \node[left,ink] at (-4,56) {114};
+\draw[light] (-1,84)--(405,84); \node[left,ink] at (-4,84) {121};
+\draw[light] (0,-7)--(0,-11); \node[below,muted] at (0,-10) {1.0};
+\draw[light] (78,-7)--(78,-11); \node[below,muted] at (78,-10) {1.1};
+\draw[light] (156,-7)--(156,-11); \node[below,muted] at (156,-10) {1.2};
+\draw[light] (234,-7)--(234,-11); \node[below,muted] at (234,-10) {1.3};
+\draw[light] (312,-7)--(312,-11); \node[below,muted] at (312,-10) {1.4};
+\draw[light] (390,-7)--(390,-11); \node[below,muted] at (390,-10) {1.5};
+\draw[accent,line width=1.5pt] (0.000000,0)--(4.366529,0);
+\draw[accent,line width=1.5pt] (4.366529,28)--(43.189336,28);
+\draw[accent,line width=1.5pt] (43.189336,56)--(71.544009,56);
+\draw[R2,line width=1.5pt] (71.544009,84)--(138.426682,84);
+\draw[accent,line width=1.5pt] (138.426682,56)--(217.657446,56);
+\draw[accent,line width=1.5pt] (217.657446,28)--(368.272661,28);
+\draw[accent,line width=1.5pt,->,>=Stealth] (368.272661,0)--(406.380000,0);
+\fill[accent](0,0)circle(1.35pt);
+\draw[muted,densely dotted] (4.366529,0)--(4.366529,28);
+\fill[accent] (4.366529,0)circle(1.9pt);
+\draw[draw=accent,line width=.92pt,fill=white] (4.366529,28)circle(1.95pt);
+\draw[muted,densely dotted] (43.189336,28)--(43.189336,56);
+\fill[accent] (43.189336,28)circle(1.9pt);
+\draw[draw=accent,line width=.92pt,fill=white] (43.189336,56)circle(1.95pt);
+\draw[muted,densely dotted] (71.544009,56)--(71.544009,84);
+\fill[accent] (71.544009,56)circle(1.9pt);
+\draw[draw=R2,line width=.92pt,fill=white] (71.544009,84)circle(1.95pt);
+\draw[muted,densely dotted] (138.426682,56)--(138.426682,84);
+\fill[accent] (138.426682,56)circle(1.9pt);
+\draw[draw=R2,line width=.92pt,fill=white] (138.426682,84)circle(1.95pt);
+\draw[muted,densely dotted] (217.657446,28)--(217.657446,56);
+\fill[accent] (217.657446,28)circle(1.9pt);
+\draw[draw=accent,line width=.92pt,fill=white] (217.657446,56)circle(1.95pt);
+\draw[muted,densely dotted] (368.272661,0)--(368.272661,28);
+\fill[accent] (368.272661,0)circle(1.9pt);
+\draw[draw=accent,line width=.92pt,fill=white] (368.272661,28)circle(1.95pt);
+\node[muted] at (203,-34) {Long side divided by short side};
+\end{tikzpicture}
+\end{center}
+\figcap{3}{The maximum with sevenfold symmetry. A filled dot gives the value at a threshold. At both ends of the interval for 121 the maximum is 114. The rightmost step continues indefinitely.}
+
+\parthead{Which seven patterns disappear?}
+At 121 the missing patterns are seven cyclic shifts of one set. They all have the same size. The next table gives exactly when each size is possible. Write $L_*,R_*$ for the lower and upper endpoints in the 121 row, and $B_*=F(-21,56,-13\,;7)$.
+
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+Missing size & Lower endpoint & Upper endpoint & Approximate interval\\\midrule
+3 & $L_*$ & $F(14,-14,3\,;7)$ & $(1.091723,1.152382)$\\
+4 & $B_*$ & $R_*$ & $(1.113372,1.177470)$\\
+5 & $B_*$ & $F(21,-147,41\,;91)$ & $(1.113372,1.173323)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Three placements of the same rectangle.} Take $O=(0,0)$ and rotate
+\[
+                   [x-105,x]\times[-65,55].
+\]
+For $x=46,47,48$ the missing patterns are respectively seven quintuples, seven quadruples and seven triples. All three counts are 121. The tables concern rotations of a single placement. Allowing translations of the copies independently gives a different problem.
+
+\newpage
+\topic{7.\quad Proof of the two tables}
+\lead{Reduction to a bounded domain.} If $O$ is outside the open rectangle, one side separates it from the interior. The seven rotated interior half-planes lie within corresponding open half-planes through $O$. A witness can therefore belong only to a subset of four consecutive copies in rotation order. There are at most $1+7\cdot 2^3=57$ such patterns, by choosing a first occupied index and a subset of the next three.
+
+Otherwise put $O$ at the origin and write the rectangle as $[-c,a]\times[-b,d]$. By reflections and a change of axes take $a\le c$, $d\le b$, $a+c\le b+d$. Normalize $a+b+c+d=1$. The resulting closed parameter domain has six vertices, represented before normalization by
+\[
+ (0,1,0,0),\ (0,1,0,1),\ (0,1,1,0),\ (0,1,2,1),\ (1,2,1,0),\ (1,1,1,1).
+\]
+These follow by setting three independent constraints to equality among $a,d,c-a,b-d,b+d-a-c\ge0$.
+
+\lead{Side tests.} Write $E=(a,b,c,d)$ with indices taken modulo four. Line $i$ has outward normal at angle $i\pi/14$, offset $E_i$ and owner $i\bmod 7$. In fact a quarter-turn adds seven to the index and a rotation through $2\pi/7$ adds four. Write $s_k=\sin(k\pi/14)$. At the intersection of lines $i,j$, the signed slack of side $k$ is
+\[
+  E_k+(E_i s_{k-j}+E_j s_{i-k})/s_{j-i}.
+\]
+This follows by solving the two line equations. Each comparison is linear in $E$.
+
+For a generic placement, take the ray sweep from any generic point of the common interior. If one of the nonempty proper prefix sets were constant, it would be the only pattern of its size. Rotating by $2\pi/7$ sends it to a different set of the same size, a contradiction. Every such pattern therefore occurs beside a crossing. Only the empty and full sets are fixed by the rotation, and each other orbit has size seven.
+
+Use $i=0,1,2,3$ and $1\le j-i\le13$, omitting $j-i=7$. This covers all nonparallel pairs of distinct owners up to rotation. Check that the other sides of both incident owners have positive slack. For each other owner test whether all four slacks are positive. Keep those owners and add either, both or neither incident owner. The four sectors realize all four choices. Include all cyclic shifts of the labels and count distinct sets.
+
+\lead{Subdivision.} Split the domain only when a required slack takes both signs at its vertices. Retain the vertices on each closed side, adjoining to both lists the intersections of the cutting plane with edges it crosses. Two distinct vertices share an edge exactly when they have two distinct common supporting planes from the defining inequalities, after merging proportional forms. Within the normalization hyperplane the two planes meet in a line, whose intersection with the polytope is that edge. Thus the rule gives all new vertices, including in nonsimple cells.
+
+\parthead{When to stop splitting}
+For a proposed crossing, a single failed inequality of either incident rectangle rules it out. For each remaining rectangle, stop testing its sides at the first failed inequality. A zero at a vertex of the parameter cell is harmless when the form has a single strict sign on the interior. Once the choices for every pair are known, the union of the resulting patterns is fixed throughout that open cell. No further cuts are needed.
+
+\newpage
+\topic{7.\quad Proof of the two tables \textit{(continued)}}
+\lead{Projection to aspect ratios.} On each open cell the count is fixed. The ratio $(b+d)/(a+c)$ ranges over the open interval between its extreme vertex values, with infinity allowed for zero denominator. Indeed, testing against a fixed ratio gives a linear inequality, and the cell is convex. Merge overlapping open intervals for counts at least 100, 107, 114 and 121, and separately for each missing size at 121. Leave intervals that only touch separate.
+
+The open cells suffice even at exceptional placements. At \emph{fixed} $R$, vary the two center coordinates. For any three nonparallel lines, a concurrence condition involving both parities of indices has a nonzero coefficient on the displacement for the parity occurring once. With just one parity, the centered placement gives three distinct tangents of a circle, which cannot concur. Opposite lines never meet. Thus finitely many proper lines in center space cover these degeneracies. Small perturbations avoid them while preserving every strict witness. At 121 they preserve the missing sets by Theorem~1.
+
+For $R=1$ the example $(a,b,c,d)=(18,21,22,19)$ gives 100. A higher count would persist just above one, where the enumeration gives 100. This handles the face excluded by the strict inequality $a+c<b+d$.
+
+\lead{Exact enumeration.} The program \texttt{sevenfold\_steps.py} uses $g^6-7g^4+14g^2-7=0$, obtained by expanding $2\cos(7\pi/14)=0$ and dividing by $g$. The polynomial is Eisenstein at 7. Isolate its largest root in $(1.9,2)$ and bisect using integers. Reduce products modulo the polynomial and use rational bounds for the sign of a nonzero remainder. The check stops if the bounds do not suffice. Vertices are computed by signed minors, so all comparisons reduce to signs of this kind.
+
+Of 48 candidate pairs, 34 remain after constant tests. There are 159 distinct cutting planes available. The subdivision stops after 7,332 cells, distributed as follows.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Patterns & 44&51&58&65&72&79&86&93&100&107&114&121\\\midrule
+Cells & 310&540&782&1188&1303&1130&742&658&429&195&49&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $R>1$ the union at 100 is $(1,\infty)$. The other unions give the first table. Each of the six cells at 121 omits the shifts of one of $\{0,2,4\}$, $\{0,1,2,4\}$ and $\{0,1,2,3,5\}$, with two cells per set. Projecting them gives the second table. The program checks all the exact endpoint expressions by cross multiplication.\fin
+
+\parthead{A second computation}
+The program \texttt{full\_arrangement.py} allows both axis orders and uses $E=(w+y,g(x+z),y,gz)$ with $w,x,y,z>0$ up to scale. It cuts the whole tetrahedron by all 188 variable planes and inspects the four sectors at every intersection of supporting lines, including corners and side extensions. Every open face of a line arrangement with two nonparallel directions has a vertex in its closure. Factoring common powers of $g$ from the tests leaves arithmetic in $\mathbb Q(g^2)$. All 120,582 cells together give the same two tables.
+
+\newpage
+\topic{8.\quad Five crossings suffice for 121}
+There is a short direct proof that every $L_*<R<R_*$ admits 121 patterns. It can be checked without subdividing the parameter domain. In this section either horizontal orientation of the starting rectangle is allowed.
+
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=1pt,y=1pt,line join=miter]
+\path[draw=R1,fill=R1,fill opacity=.032,line width=.97pt] (45.380442,51.299630) -- (-53.272693,51.299630) -- (-53.272693,-59.191881) -- (45.380442,-59.191881) -- cycle;
+\path[draw=R2,fill=R2,fill opacity=.032,line width=.97pt] (-60.111540,32.827418) -- (-38.159152,-63.352277) -- (69.562106,-38.765603) -- (47.609719,57.414092) -- cycle;
+\path[draw=R3,fill=R3,fill opacity=.032,line width=.97pt] (-18.628290,-65.909206) -- (70.255113,-23.105215) -- (22.314643,76.444197) -- (-66.568760,33.640206) -- cycle;
+\path[draw=R4,fill=R4,fill opacity=.032,line width=.97pt] (68.401909,-3.495062) -- (6.892685,73.635065) -- (-79.493057,4.744734) -- (-17.983833,-72.385393) -- cycle;
+\path[draw=R5,fill=R5,fill opacity=.032,line width=.97pt] (-11.813423,67.464655) -- (-73.322647,-9.665472) -- (13.063095,-78.555803) -- (74.572319,-1.425676) -- cycle;
+\path[draw=R6,fill=R6,fill opacity=.032,line width=.97pt] (-63.144441,-26.529534) -- (25.738962,-69.333525) -- (73.679433,30.215887) -- (-15.203971,73.019878) -- cycle;
+\path[draw=R7,fill=R7,fill opacity=.032,line width=.97pt] (39.915343,-55.657901) -- (61.867731,40.521794) -- (-45.853528,65.108468) -- (-67.805915,-31.071227) -- cycle;
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\lead{An example at $R=1.12$.} Rotate
+\[
+     [-27,23]\times[-30,26]
+\]
+about the origin in steps of $2\pi/7$. The only missing patterns are seven triples. Reflecting in the vertical axis and scaling by $1/25$ gives the first of the following vectors in the notation of Section 7.
+\end{minipage}
+\end{center}
+\[
+ P=(54,60,46,52)/50,\qquad Q=(55,60,45,52)/50.
+\]
+Take $f(a,b,c)=a+bg^2+cg^4$. Define vectors $L$ and $U$ by the following table.
+\begin{center}
+\small
+\begin{tabular}{crr}
+\toprule
+$i$ & $7L_i$ & $7U_i$\\\midrule
+0 & $f(-126,210,-46)$ & $f(-56,70,-14)$\\
+1 & $g f(-322,504,-110)$ & $g f(0,-14,4)$\\
+2 & $f(140,-210,46)$ & $f(70,-70,14)$\\
+3 & $g f(28,-14,2)$ & $g f(-98,42,-4)$\\\bottomrule
+\end{tabular}
+\end{center}
+All four vectors give width 2. The ratios at $L$ and $U$ are $L_*$ and $R_*$. Interpolate linearly along $(L,P]$ and $(U,Q]$. The two paths cover the required ratios.
+
+The next table lists every negative slack at each indicated crossing. The first four rows apply on both paths. The last columns give the additional zeros at the omitted endpoints.
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\toprule
+Path & Lines & Negative sides & Zeros at $L$ & Zeros at $U$\\\midrule
+Both & $0,2$ & $26,27$ & none & none\\
+Both & $0,5$ & $1,2,3,4,6$ & none & $1$\\
+Both & $0,25$ & $24,26,27$ & $24$ & $22,23$\\
+Both & $0,26$ & $2$ & $27$ & none\\
+$(L,P]$ & $2,7$ & $3,4,6$ & $5$ & ---\\
+$(U,Q]$ & $2,3$ & $4,6,7$ & --- & $5,8$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Substitute the endpoints into the slack formula of Section 7. All other nonincident slacks are positive. The signs persist by linearity. Delete the negative side labels modulo seven, then independently retain or delete each incident owner. Including all shifts, the empty set and the full set gives every pattern except the shifts of $\{0,2,4\}$ on the first path and $\{0,2,3,4\}$ on the second. The file \texttt{five\_crossings.py} verifies each sign and both counts.\fin
+
+\newpage
+\topic{9.\quad A local bound for seven squares}
+\lead{Proposition 3.} \emph{Start with the seven squares of Section 5, each of side 230. Independently move each center by at most 2 and rotate each square about its center by at most $1/72$ radian. Every resulting arrangement has at most 117 patterns.}
+
+\textit{Proof.} Label the original 28 outward normals $n_i$ by increasing angle, starting at the first one above the positive horizontal axis. Their row IDs are $7,6,5,1,3,2,4$ repeated four times. Every consecutive determinant exceeds $1/36$, so the order is preserved. Opposite pairs stay opposite. The origin remains interior to every square, since the original centers have norm less than 54.
+
+Let $p$ witness a nonempty pattern. Its distance from at least one original center is at most $2+115\sqrt2$. The diameter of the original centers is $\sqrt{2512}$, so the distance to every original center is less than 216. The change of a unit normal in norm is at most the rotation angle in radians. Thus every slack $h_i-n_i\cdot p$ changes by less than $2+216/72=5$.
+
+\parthead{Incompatible choices}
+For every nonempty proper pattern, take all four sides of each included square and choose one violated side of each excluded square. The latter normals lie in an open semicircle because their scalar products with $p$ are positive. For three normals in angular order $i,j,k$ in an open semicircle put
+\[
+ A=\det(n_j,n_k),\quad B=\det(n_i,n_k),\quad C=\det(n_i,n_j).
+\]
+These numbers are positive. Since $An_i-Bn_j+Cn_k=0$, the expression $H=Ah_i-Bh_j+Ch_k$ is unchanged when we substitute slacks for offsets.
+
+If $i,k$ are inside constraints and $j$ is outside, the original data must satisfy $H>-5(A+B+C)$. For the moved squares, recomputing the determinants and offsets gives $H'>0$. With inside and outside reversed we need $H<5(A+B+C)$ and $H'<0$. Thus two choices demanding opposite signs of the same $H'$ cannot coexist.
+
+The integer tests in \texttt{local\_117.py} leave 482 choices across all 126 nontrivial patterns. To obtain 118 patterns we would need compatible choices for 116 of these 126. Branch on one pattern, trying each choice and deleting its conflicts, or omitting the pattern if the budget of ten omissions permits. A pattern with a conflict-free choice can be satisfied immediately. The exhaustive search visits 328,077 nodes and finds no such selection. The two trivial patterns bring the upper bound to 117, attained at the starting placement.\fin
+
+\parthead{How to reproduce the checks}
+The supplement contains the construction data, one exact rational witness per pattern for the fixed examples of Sections 4 and 5, and two implementations of the enumeration in Section 7. From the \texttt{verification} directory run \texttt{python3 run\_checks.py} with Python 3.10 or later. The programs use the standard library. The file \texttt{expected\_output.txt} records the results.
+
+The interactive diagram \texttt{Seven\_Patterns.html} lets the reader inspect individual patterns in eight arrangements. Its drawing uses screen precision. The arithmetic checks are performed separately.
+
+\newpage
+\topic{10.\quad Related work and contributions}
+\parthead{From six rectangles to seven}
+Gr\"unbaum [1] studied Venn diagrams and independent families. The distinction matters here. An independent family realizes every membership pattern, even if some of its patterns have several components. Seamons [2] constructed six independent congruent squares and reported a seven-square search reaching 115 patterns. He also described the radial ordering of convex boundaries used in Section 2.
+
+Carroll [4, Section 9] asked in 2000 whether seven rectangles can form a Venn diagram. Theorem 1 answers this question by bounding even the number of distinct patterns. At six, Seamons [5] constructed a Venn diagram of rectangles of different shapes, and Wicoff [6] reports one with congruent rectangles. The convex quadrilateral example in [3] shows how the answer at seven changes when the orientation constraint is removed.
+
+\parthead{Concurrent work on seven squares}
+While preparing this version we learned of Wicoff's preprint [7], dated 27 December 2026. It reports a computer-assisted proof that the maximum for seven congruent squares is exactly 117, and hence that $c(S)=6$. The present construction and proofs were developed independently. We have not reproduced the global exclusion of 118 in [7].
+
+There is substantial overlap in the counting argument. Reversing the radial order and complementing the patterns identifies the 91 scored types in [7, Sections 3--5] with our 91 targets. Wicoff uses a weighted graph of 322,560 states to bound the score by 84, then uses further constraints to treat congruent squares. Section 3 gives an explicit potential on five integers that proves the bound of 84 by hand. Theorem 1 also gives a matching construction for rectangles.
+
+Wicoff [7] lists a companion work, \emph{Membership patterns of seven rectangles}, as an unpublished manuscript. We have not examined it and make no claim of priority. Sections 6--8 concern the separate restriction to seven rotations about a common point.
+
+\parthead{Contributions and verification}
+Mark Steere selected the problem and coordinated the investigation. OpenAI's Astra generated the upper-bound proof, the six-square example, the exact enumerations, the five-crossing certificate, the local bound and this manuscript. Anthropic's Claude checked the upper-bound proof, found the constructions in Sections 4 and 8 and the seven-square example in Section 5, and conjectured the six thresholds. The proofs and code were AI-generated. Independent human verification and peer review are pending.
+
+\parthead{References}
+{\footnotesize
+[1] B. Gr\"unbaum. \href{https://doi.org/10.1080/0025570X.1975.11976431}{Venn diagrams and independent families of sets}. \emph{Math. Mag.} \textbf{48} (1975), 12--23.\par
+[2] J. W. G. Seamons. \href{https://zenodo.org/records/23288108}{A Venn diagram of six equilateral triangles}. Zenodo 23288108, 2026.\par
+[3] J. Carroll, F. Ruskey and M. Weston. \href{https://doi.org/10.1007/s00454-007-1311-1}{Which $n$-Venn diagrams can be drawn with convex $k$-gons?} \emph{Discrete Comput. Geom.} \textbf{37} (2007), 619--628.\par
+[4] J. J. Carroll. \href{https://shiftleft.com/mirrors/www.hpl.hp.com/techreports/2000/HPL-2000-73.pdf}{Drawing Venn triangles}. HP Laboratories Bristol, HPL-2000-73, December 2000.\par
+[5] J. Seamons. \href{https://zenodo.org/records/23461902}{A Venn diagram of six rectangles}. Zenodo 23461902, 2026.\par
+[6] J. Wicoff. \href{https://hexagonmath.org/2612.08802}{Simple Venn diagrams of six congruent rectangles}. Hexagon 2612.08802v1, 2026.\par
+[7] J. Wicoff. \href{https://hexagonmath.org/pdf/2612.10021v1}{The maximum number of strict membership patterns for seven congruent squares}. Hexagon 2612.10021v1, 2026.\par}
+\end{document}

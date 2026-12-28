@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlapping squares and rectangles · Pattern explorer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e40;--soft:#516775;--teal:#006b60;--border:#cbd9da;--paper:#f4f6f3;--red:#a13c28;--amber:#ffbe39}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1160px,100%);margin:auto;padding:25px 30px}
+h1,h2,p{margin:0}h1{font:normal clamp(28px,3.4vw,48px)/1.04 Georgia,serif;letter-spacing:-.03em}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:14px 0 17px;flex-wrap:wrap}
+.top{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--teal);display:flex;justify-content:space-between;gap:12px;text-transform:uppercase}
+button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--border);background:white;border-radius:6px;touch-action:manipulation}
+select{font-weight:550;font-size:15px;padding:10px 32px 10px 13px;max-width:100%}
+button{padding:6px 10px}button:disabled{opacity:.55;cursor:auto}button:focus-visible,select:focus-visible{outline:3px solid #cd8212;outline-offset:2px}
+button:enabled:hover{border-color:#00665b;background-color:#ecf5f2}
+#description{margin:0 0 19px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;border-block:1px solid var(--border);background:white;align-items:stretch}
+section{padding:24px}
+.visual{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;border-right:1px solid var(--border)}
+.visual>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#picture{width:100%;height:auto;display:block;aspect-ratio:1;cursor:crosshair;min-width:0;max-height:57vh;min-height:260px;overflow:hidden}
+#key{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 0 6px}
+#key button{font-size:14px;display:flex;align-items:center;gap:6px;font-weight:600}
+#key i{display:inline-block;width:17px;height:3px;background:var(--c)}
+#key [aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+label,.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+#keyHint{text-align:center}
+#fit{font-size:13px}
+.big{font:42px/1 Georgia,serif;letter-spacing:-.03em;color:var(--teal)}.big span{font-size:25px;color:var(--soft)}
+.summary{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:16px}
+.summary>p:last-child{color:var(--red);font-weight:600;font-size:15px}
+#sizes{display:flex;gap:5px;margin:7px 0 16px}
+#sizes button{padding:7px 0;flex:1;min-width:0;font-size:17px;font-weight:600}
+#sizes button small{display:block;font-weight:450;font-size:11px;color:var(--soft)}
+#sizes button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#sizes button[aria-pressed=true] small{color:#fff}
+.explain{font-size:13px;color:var(--soft)}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 16px;align-content:start}
+#choices button{font:600 14px/1.2 ui-monospace,monospace;letter-spacing:.035em;padding:8px 0;white-space:nowrap;min-width:0;background:#edf6f4;color:#005a51;border-color:transparent}
+#choices button.long{font-size:12px;letter-spacing:0}
+#choices button.lost{color:var(--red);background:#fff4ef;text-decoration:line-through}
+#choices button:enabled:hover{border-color:#105d5a}
+#choices button[aria-pressed=true]{background:var(--amber);color:var(--ink)}
+#choices button.lost[aria-pressed=true]{background:#fbd0bf;color:#722613;border:1px solid var(--red)}
+#readout{border-left:3px solid var(--amber);padding-left:12px;color:var(--ink);font-size:15px;min-height:48px}
+#readout.missing{border-color:var(--red)}
+#readout strong{font: bold 19px/1.2 Georgia,serif}
+footer{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;padding-top:15px;gap:22px}
+footer>div{max-width:750px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{padding:16px}.grid{grid-template-columns:1fr}.visual{border-right:0;border-bottom:1px solid var(--border)}section{padding:16px}#picture{max-height:49vh}#key button{padding:5px 6px}#key i{width:10px}footer{display:block}footer>div{margin-bottom:10px}}
+@media(max-width:450px){main{padding:13px}section{padding:13px}#sizes{gap:3px}#sizes button small{font-size:10px}#choices{gap:4px}#choices button{font-size:13px}#choices button.long{font-size:11px}#key{gap:4px}#key button{gap:4px;padding:5px 4px}.top{font-size:10px}}
+</style></head><body><main>
+<div class="top"><span>Mark Steere</span><span>Geometry · Preprint v1.0</span></div>
+<header><h1>Overlapping shapes</h1><select aria-label="Choose an arrangement" id="family"></select></header>
+<p id="description"></p>
+<div class="grid"><section class="visual"><div><span class="eyebrow">Select a region</span><button id="fit">Zoom to selection</button></div>
+<svg id="picture" aria-label="Diagram of overlapping shapes" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="key"></div><p id="keyHint" class="explain">Toggle numbers to change the selected pattern.</p>
+</section>
+<section><div class="summary"><div><div class="eyebrow">Distinct patterns</div><p id="total" class="big"></p></div><p id="absent"></p></div>
+<div class="eyebrow">Number of shapes containing the point</div>
+<div id="sizes"></div>
+<p class="explain">Choose a pattern to highlight it in gold. Crossed-out patterns are missing.</p>
+<div id="choices"></div>
+<div id="readout" aria-live="polite"></div>
+</section></div>
+<footer><div>A pattern lists every shape containing a point. For example, 134 means inside 1, 3 and 4 and outside all the others. Separate regions with the same pattern count once. Boundaries are excluded.</div><div>Counts verified by exact arithmetic.<br>Coordinates drawn to screen precision.</div></footer>
+</main><script>
+"use strict";
+const data=[["Seven congruent squares","Section 5  ·  Side length 230. These squares realize 117 patterns. Wicoff reports a matching upper bound. See Section 10.",[[[-49.60780932438257,134.20077600541973],[-156.20077600541973,-69.60780932438257],[47.60780932438257,-176.20077600541973],[154.20077600541973,27.607809324382572]],[[-129.8694222639737,120.57491780178489],[-156.5749178017849,-107.86942226397369],[71.86942226397369,-134.5749178017849],[98.57491780178489,93.86942226397369]],[[-72.1454947046497,119.66919635272129],[-151.6691963527213,-96.1454947046497],[64.1454947046497,-175.6691963527213],[143.6691963527213,40.14549470464971]],[[-99.68831406242859,115.46026232804715],[-119.46026232804715,-113.68831406242859],[109.68831406242859,-133.46026232804715],[129.46026232804715,95.68831406242859]],[[-41.83740912095175,140.05750165234633],[-173.05750165234633,-48.83740912095175],[15.837409120951747,-180.05750165234633],[147.05750165234633,8.837409120951747]],[[9.886696516657807,109.87083554678605],[-174.87083554678605,-27.113303483342193],[-37.88669651665781,-211.87083554678605],[146.87083554678605,-74.8866965166578]],[[44.22413131855487,128.98734371404464],[-144.98734371404464,-1.7758686814451323],[-14.224131318554868,-190.98734371404464],[174.98734371404464,-60.22413131855487]]],[28,41,43,45,61,67,84,88,92,99,124]],["Six congruent squares","Section 5  ·  Side length 88. Every possible combination occurs, including none and all six.",[[[62.672,31.695999999999998],[-19.695999999999998,62.672],[-50.672,-19.695999999999998],[31.695999999999998,-50.672]],[[42.0,58.0],[-46.0,58.0],[-46.0,-30.0],[42.0,-30.0]],[[41.82680412371134,39.810309278350516],[-45.810309278350516,31.82680412371134],[-37.82680412371134,-55.810309278350516],[49.810309278350516,-47.82680412371134]],[[51.750637429882715,26.005609382967876],[-34.005609382967876,45.750637429882715],[-53.750637429882715,-40.005609382967876],[32.005609382967876,-59.750637429882715]],[[23.173299748110836,46.48211586901763],[-60.48211586901763,19.173299748110836],[-33.173299748110836,-64.48211586901763],[50.48211586901763,-37.173299748110836]],[[-0.4548672566371721,65.22300884955752],[-63.22300884955752,3.545132743362828],[-1.545132743362828,-59.22300884955752],[61.22300884955752,2.454867256637172]]],[]],["Seven rotations of a square","Section 7  ·  With sevenfold symmetry, 100 is the most a square can achieve.",[[[18.0,19.0],[-22.0,19.0],[-22.0,-21.0],[18.0,-21.0]],[[-22.529007142668306,13.320804674102853],[-13.628169784415732,-25.67631181317009],[25.36894670285721,-16.775474454917518],[16.46810934460464,22.221642032355426]],[[-7.973648579009945,-24.92831579426201],[28.065106137086822,-7.572966229559688],[10.709756572384505,28.46578848653708],[-25.328998143712262,11.110438921834756]],[[26.07761460034977,-2.2266604491086053],[1.1380225260004337,29.046598849612593],[-30.135236772720763,4.107006775263256],[-5.195644698371428,-27.166252523457942]],[[-3.631981733435362,25.91927291974047],[-28.571573807784706,-5.35398637898072],[2.7016854909364856,-30.293578453330063],[27.64127756528583,0.9796808453911297]],[[-24.46123066547715,-9.308501186029911],[11.577524050619612,-26.66385075073224],[28.93287361532194,9.37490396536452],[-7.10588110077482,26.73025353006685]],[[14.518253520240986,-21.7766001644428],[23.41909087849357,17.220516322830143],[-15.578025608779376,26.121353681082724],[-24.478862967031958,-12.875762806190219]]],[21,23,37,41,42,43,45,46,47,53,57,61,74,75,82,84,85,86,87,90,92,94,101,106,107,114,117,122]],["Seven congruent rectangles","Section 4  ·  These 48 × 54 rectangles reach the upper bound. Four triples and three quadruples are absent.",[[[3.6224366706875735,37.11942098914355],[-32.79734620024125,5.852834740651389],[2.3775633293124265,-35.11942098914355],[38.79734620024125,-3.8528347406513888]],[[-15.97445972495089,32.31237721021611],[-36.721021611001966,-10.97249508840865],[11.97445972495089,-34.31237721021611],[32.721021611001966,8.97249508840865]],[[11.938303341902314,33.095115681233935],[-35.25964010282777,6.858611825192799],[-11.938303341902314,-35.095115681233935],[35.25964010282777,-8.8586118251928]],[[14.140939597315437,34.79865771812081],[-31.79731543624161,20.881879194630873],[-16.140939597315437,-30.798657718120808],[29.79731543624161,-16.881879194630873]],[[-1.9242761692650348,40.073496659242764],[-35.59910913140312,-2.140311804008906],[1.9242761692650348,-32.073496659242764],[35.59910913140312,10.140311804008906]],[[-15.402225755166931,28.472178060413356],[-23.987281399046104,-24.84101748807631],[23.40222575516693,-32.472178060413356],[31.987281399046104,20.84101748807631]],[[29.15068493150685,28.93150684931507],[-24.7013698630137,24.936986301369863],[-21.15068493150685,-22.93150684931507],[32.701369863013696,-18.936986301369863]]],[52,56,70,78,84,85,99]],["Seven rotations of a 50 × 56 rectangle","Section 8  ·  Turn one rectangle in steps of 360°/7. Its seven missing combinations are all triples.",[[[23.0,26.0],[-27.0,26.0],[-27.0,-30.0],[23.0,-30.0]],[[-30.466107197722643,16.63779769731777],[-19.340060499906926,-32.108597911773415],[35.2559025822752,-19.64742561021981],[24.129855884459477,29.09896999887137]],[[-9.441306744699132,-33.40451656516673],[35.60713665042182,-11.710329609288832],[11.309647259838576,38.74392699324664],[-33.73879613528238,17.049740037368743]],[[34.66788398691965,-1.7713892484376217],[3.493393893982976,37.32018487496387],[-40.2891691242267,2.404755970874806],[-9.114679031290029,-36.68681815252669]],[[-5.987353101417902,34.19285894509176],[-37.16184319435458,-4.898715178309729],[6.620719823855087,-39.81414408239881],[37.79520991679176,-0.7225699589973225]],[[-32.00326117881215,-13.445864565759056],[13.045182216308799,-35.14005152163697],[37.34267160689206,15.314205080898498],[-7.705771788228889,37.008392036776414]],[[20.230144235732176,-28.20888626304612],[31.356190933547907,20.53750934604506],[-23.239772148634213,32.99868164759867],[-34.36581884644994,-15.747713961492504]]],[21,37,41,42,74,82,84]],["105 × 120 rectangle  ·  x = 46","Section 6  ·  Only quintuples are absent. Compare x = 46, 47 and 48. Each step moves the starting rectangle one unit right.",[[[46.0,55.0],[-59.0,55.0],[-59.0,-65.0],[46.0,-65.0]],[[-63.85699813199076,32.60803259276659],[-40.492300066577755,-69.75939818632489],[76.49904939524109,-43.05688611156717],[53.13435132982808,59.31054466752431]],[[-17.58096227204559,-69.51193973404072],[77.02076885770842,-23.95414712669713],[24.954720163601458,84.16211702159316],[-69.64701096615255,38.604324414249575]],[[71.68126242124337,-1.6723090912990415],[6.214833226076372,80.4199965678441],[-87.6049446700872,5.601220344796097],[-22.138515474920208,-76.49108531434705]],[[-14.32020065023989,70.25618729575972],[-79.78662984540692,-11.836118363383413],[14.033148050756651,-86.65489458643144],[79.49957724592369,-4.56258892728831]],[[-65.30817357497698,-29.594635735225367],[29.293557554777017,-75.15242834256898],[81.359606248884,32.9638358057213],[-13.242124880869987,78.52162841306492]],[[43.38507220800983,-57.08533532796119],[66.74977027342285,45.28209545113029],[-50.241579188395974,71.98460752588804],[-73.60627725380901,-30.382823253203433]]],[47,61,87,94,107,117,122]],["105 × 120 rectangle  ·  x = 47","Section 6  ·  Only quadruples are absent. Compare x = 46, 47 and 48. Each step moves the starting rectangle one unit right.",[[[47.0,55.0],[-58.0,55.0],[-58.0,-65.0],[47.0,-65.0]],[[-64.07951906594707,33.58296050494842],[-40.714821000534066,-68.78447027414306],[76.27652846128477,-42.08195819938534],[52.91183039587176,60.28547257970614]],[[-18.48193113994801,-69.94582347315827],[76.119799989806,-24.388030865814688],[24.053751295699037,83.72823328247561],[-70.54797983405497,38.17044067513202]],[[72.30475222310211,-2.45414057376707],[6.838323027935111,79.63816508537607],[-86.98145486822847,4.8193888623280685],[-21.515025673061473,-77.27291679681508]],[[-13.696710848381159,71.03801877822775],[-79.16314004354818,-11.054286880915384],[14.65663785261539,-85.8730631039634],[80.12306704778241,-3.7807574448202814]],[[-66.2091424428794,-29.16075199610781],[28.392588686874603,-74.71854460345142],[80.4586373809816,33.397719544838864],[-14.143093748772408,78.95551215218248]],[[43.16255127405351,-58.060263240143016],[66.52724933946655,44.30716753894846],[-50.46410012235229,71.00967961370621],[-73.82879818776533,-31.35775116538526]]],[23,46,57,75,92,101,114]],["105 × 120 rectangle  ·  x = 48","Section 6  ·  Only triples are absent. Compare x = 46, 47 and 48. Each step moves the starting rectangle one unit right.",[[[48.0,55.0],[-57.0,55.0],[-57.0,-65.0],[48.0,-65.0]],[[-64.30203999990339,34.55788841713024],[-40.93734193449038,-67.80954236196123],[76.05400752732845,-41.107030287203514],[52.68930946191545,61.260400491887964]],[[-19.38290000785043,-70.37970721227583],[75.21883112190358,-24.821914604932246],[23.152782427796623,83.29434954335805],[-71.44894870195739,37.736556936014466]],[[72.92824202496084,-3.2359720562350986],[7.461812829793843,78.85633360290805],[-86.35796506636974,4.03755737986004],[-20.89153587120274,-78.0547482792831]],[[-13.073221046522423,71.81985026069577],[-78.53965024168946,-10.272455398447356],[15.280127654474121,-85.09123162149538],[80.74655684964115,-2.998925962352253]],[[-67.11011131078182,-28.72686825699025],[27.491619818972183,-74.28466086433386],[79.55766851307916,33.83160328395642],[-15.044062616674829,79.38939589130004]],[[42.940030340097195,-59.03519115232484],[66.30472840551023,43.33223962676665],[-50.68662105630861,70.0347517015244],[-74.05131912172163,-32.332679077567086]]],[21,37,41,42,74,82,84]]];
+const $=id=>document.getElementById(id);
+const palette=['#006c64','#c3462d','#295ba1','#8b4380','#a7740b','#0085ad','#303d4f'];
+const bitcount=m=>m.toString(2).split('1').length-1;
+const ids=m=>Array.from({length:n},(_,i)=>i+1).filter(j=>m&(1<<(j-1)));
+const digits=m=>ids(m).join('')||'None';
+const box=points=>{const x=points.map(p=>p[0]),y=points.map(p=>p[1]);
+const a=Math.min(...x),b=Math.max(...x),c=Math.min(...y),d=Math.max(...y);return [(a+b)/2,(c+d)/2,Math.max(b-a,d-c)]};
+const path=poly=>'M'+poly.map(([x,y])=>x+' '+(-y)).join(' L')+'Z';
+const evalLine=(p,a,b)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+function area(p){let v=0;for(let i=1;i+1<p.length;i++)v+=evalLine(p[i+1],p[0],p[i]);return Math.abs(v)/2}
+function clip(poly,a,b){const sides=[[],[]];
+for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],sp=evalLine(p,a,b),sq=evalLine(q,a,b);
+if(sp>=0)sides[0].push(p);if(sp<=0)sides[1].push(p);
+if((sp>0&&sq<0)||(sp<0&&sq>0)){const t=sp/(sp-sq),x=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];sides[0].push(x);sides[1].push(x)}}
+return sides}
+let n,shapes,patterns,selected,missing,zoom=false,frame,previous=-1;
+function loadFamily(){
+const [,desc,polys,lost]=data[Number($('family').value)];shapes=polys;n=polys.length;missing=lost;
+$('description').textContent=desc;
+const [x,y,d]=frame=box(polys.flat());const r=.60*d;
+let pieces=[[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]]];
+for(const p of polys)for(let i=0;i<4;i++){const next=[];
+for(const poly of pieces)for(const f of clip(poly,p[i],p[(i+1)%4]))if(f.length>2&&area(f)>1e-15*d*d)next.push(f);
+pieces=next}
+patterns=Array.from({length:1<<n},()=>[]);
+for(const poly of pieces){const pt=poly.reduce((s,p)=>[s[0]+p[0]/poly.length,s[1]+p[1]/poly.length],[0,0]);const mask=at(pt);patterns[mask].push(poly)}
+if(patterns.some((a,i)=>Boolean(a.length)==lost.includes(i)))throw new Error('Pattern list differs from the exact data.');
+$('total').innerHTML=(patterns.length-lost.length)+' <span>of '+patterns.length+'</span>';
+$('absent').textContent=lost.length+' missing';
+const idx=Number($('family').value);if(previous>=5&&idx>=5){previous=idx;choose(selected);return}previous=idx;
+const prefer=[13,13,11,13,13,21,21,23][idx];
+choose(patterns[prefer].length?prefer:patterns.findIndex((v,i)=>v.length&&bitcount(i)==3))}
+function at(pt){return shapes.reduce((m,p,i)=>p.every((a,j)=>evalLine(pt,a,p[(j+1)%4])>0)?m|(1<<i):m,0)}
+function button(place,txt,press,fn){const b=document.createElement('button');b.innerHTML=txt;b.setAttribute('aria-pressed',press);b.onclick=fn;$(place).appendChild(b);return b}
+function choose(m){
+selected=m;zoom=false;const size=bitcount(m),ok=patterns[m].length>0;
+for(const el of ['sizes','choices','key'])$(el).replaceChildren();
+$('choices').style.gridTemplateColumns=size>5?'repeat(3,1fr)':'';
+for(let i=0;i<=n;i++){
+const all=patterns.map((_,j)=>j).filter(j=>bitcount(j)==i).sort((a,b)=>digits(a).localeCompare(digits(b)));
+const have=all.filter(j=>patterns[j].length);
+button('sizes',i+'<small>'+have.length+'/'+all.length+'</small>',size==i,()=>choose(have[0]??all[0])).ariaLabel=i+' shapes, '+have.length+' of '+all.length+' present';
+if(i==size)for(const j of all){
+const b=button('choices',digits(j),j==m,()=>choose(j));if(size>5)b.classList.add('long');if(!patterns[j].length)b.classList.add('lost');
+b.ariaLabel='Pattern '+ids(j).join(', ')+(patterns[j].length?' present':' missing')}}
+for(let i=0;i<n;i++){
+const b=button('key','<i></i>'+(i+1),!!(m&(1<<i)),()=>choose(m^(1<<i)));
+b.style.setProperty('--c',palette[i]);b.ariaLabel='Toggle shape '+(i+1)}
+$('readout').className=ok?'':'missing';
+$('readout').innerHTML='<strong>'+(ok?'Present':'Missing')+'</strong><br>'+(size?'Inside '+ids(m).join(', ')+(size<n?' only.':'.'):'Outside every shape.');
+draw()}
+function draw(){
+const active=patterns[selected],svg=$('picture');const [x,y,d]=zoom?box(active.flat()):frame;
+const side=d*(zoom?1.34:1.095);
+svg.setAttribute('viewBox',[x-side/2,-y-side/2,side,side].join(' '));
+const focus=active.length&&selected;
+let html=shapes.map((p,i)=>'<path fill="'+palette[i]+'" fill-opacity=".036" d="'+path(p)+'"/>').join('');
+if(active.length)html+='<path fill="#ffbe39" stroke="#ffbe39" stroke-width="'+(side*.00085)+'" d="'+active.map(path).join('')+'"/>';
+for(let i=0;i<n;i++){
+const on=selected&(1<<i);
+html+='<path fill="none" d="'+path(shapes[i])+'" stroke="'+palette[i]+'" stroke-width="'+side*(on ? .0045 : .0026)+'" stroke-opacity="'+(on?1:.58)+'"/>'}
+if(focus&&!zoom&&box(active.flat())[2]<side*.09){
+const [a,b,w]=box(active.flat());
+html+='<circle fill="none" stroke="#803800" stroke-dasharray="'+side*.006+'" stroke-width="'+side*.0028+'" cx="'+a+'" cy="'+(-b)+'" r="'+Math.max(.025*side,w*.8)+'"/>'}
+svg.innerHTML=html;
+$('fit').textContent=zoom?'Show all shapes':'Zoom to selection';$('fit').disabled=!focus}
+$('fit').onclick=()=>{zoom=!zoom;draw()};
+$('picture').onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('picture').getScreenCTM().inverse());const q=[p.x,-p.y];
+if(shapes.some(s=>s.some((a,j)=>Math.abs(evalLine(q,a,s[(j+1)%4]))<1e-10)))return;
+choose(at(q))};
+data.forEach((d,i)=>$('family').add(new Option(d[0],String(i))));
+$('family').onchange=loadFamily;loadFamily()
+</script></body></html>
